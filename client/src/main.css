@@ -1,7 +1,7 @@
 /* 
 Main css file for Cram website
-Used in all html pages except for the login page
-Contains the formatting for the header, footer, background and font 
+Used in all html pages except for the login and signup page
+Contains the formatting for the header, footer, background, font, and container formatting used in multiple pages
 Each page will also contain other specific css files for html content
 */
 
@@ -151,4 +151,84 @@ main {
 .site-footer .footer-note {
   font-size: 1.1rem;
   font-weight: 500;
+}
+
+/* Shared formatting for multiple different pages */
+/* Button formatting */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--purple);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #5f4fb5;
+}
+
+.btn-lg {
+  padding: 14px 20px;
+}
+
+.btn-block {
+  width: 100%;
+  padding: 12px 16px;
+}
+
+/* Icon formatting */
+.icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+
+/* Container used for agenda, ... */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.section-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.section-link {
+  font-size: 0.75rem;
+  color: var(--purple);
+  text-decoration: none;
+}
+
+.section-link:hover {
+  text-decoration: underline;
 }
