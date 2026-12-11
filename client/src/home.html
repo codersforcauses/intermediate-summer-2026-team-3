@@ -1,10 +1,13 @@
 <!-- Home page for Cram website, first page after the user logs into site -->
+<!-- Added the cards showing the units enrolled into and the agenda -->
+<!-- New CSS and JS files have been created and linked to html in order to achieve implementation -->
 
 <!doctype html>
 <html>
   <head>
     <title>Units | Cram</title>
     <link rel="stylesheet" href="main.css" />
+    <link rel="stylesheet" href="home.css" />
   </head>
   <body>
     <header class="site-header">
@@ -29,8 +32,49 @@
       </div>
     </header>
 
-    <main>
-      <p>This is the homepage</p>
+    <main class="home">
+      <div class="home-content">
+        <section aria-labelledby="units-heading">
+          <div class="section-head">
+            <h2 id="units-heading">Your units</h2>
+            <span id="units-count" class="section-meta"></span>
+          </div>
+          <div id="units-grid" class="units-grid">
+            <form id="add-unit-form" class="unit-card add-card" autocomplete="off">
+              <label for="add-unit-input" class="add-label">What are you studying?</label>
+              <input
+                id="add-unit-input"
+                class="add-input"
+                type="text"
+                placeholder="e.g. Organic Chemistry"
+                maxlength="60"
+              />
+              <button type="submit" class="btn btn-primary btn-block">
+                Add unit
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </section>
+        <section aria-labelledby="agenda-heading">
+          <div class="section-head">
+            <h2 id="agenda-heading">Today’s agenda</h2>
+            <a class="section-link" href="agenda.html">View all</a>
+          </div>
+          <div class="agenda-card">
+            <ul id="agenda-list" class="agenda-list">
+            </ul>
+            <a class="agenda-plan" href="sessions.html">
+              Plan a study session
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </a>
+          </div>
+        </section>
+      </div>
     </main>
 
     <footer class="site-footer">
@@ -40,5 +84,6 @@
       </a>
       <span class="footer-note">since 2026</span>
     </footer>
+    <script src="home.js"></script>
   </body>
 </html>
