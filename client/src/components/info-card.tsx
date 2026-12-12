@@ -11,19 +11,15 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
+// Used in app/page.tsx
 export default function LoginCard() {
   return (
     <Card>
       <CardHeader>
-        <div>Cram</div>
-        <a href="/signup">New here? Create an account</a>
-        <p>YOUR NEXT GOOD STUDY SESSION STARTS HERE</p>
         <CardTitle>Welcome back to Cram.</CardTitle>
         <CardDescription>Please enter your account details.</CardDescription>
       </CardHeader>
       <CardContent>
-        <button type="button">Continue with Google</button>
-        <p>or log in with email</p>
         <div>
           <label htmlFor="email">Student email</label>
           <input
@@ -37,11 +33,12 @@ export default function LoginCard() {
           <input id="password" placeholder="Enter your password" />
         </div>
         <div>
-          <a href="/forgot-password">Forgot password?</a>
+          <a href="#">Forgot password?</a>
         </div>
       </CardContent>
       <CardFooter>
-        <button type="submit">Log in →</button>
+        {/*        <button type="submit">Log in →</button> */}
+        <a href="/home">Temporaily_ToHomePage</a>
       </CardFooter>
     </Card>
   );
