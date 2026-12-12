@@ -1,0 +1,229 @@
+/* Specific CSS for the home page ONLY
+Repeated elements used in other pages will be placed in the main.css */
+
+.home {
+  background: var(--page-bg);
+  padding: 24px 32px 64px;
+}
+
+.home-eyebrow {
+  margin: 0 0 12px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+
+.home-title {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.home-subtitle {
+  margin: 12px 0 0;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.home-content {
+  width: 100%;
+  max-width: 592px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.units-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.unit-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+}
+
+.unit-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  background: var(--tint-bg);
+  color: var(--tint-fg);
+}
+
+.unit-icon .icon {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.75;
+}
+
+.tint-purple {
+  --tint-bg: #ece9fb;
+  --tint-fg: #6f5fc6;
+}
+
+.tint-blue {
+  --tint-bg: #e6f1f5;
+  --tint-fg: #3d6f8a;
+}
+
+.tint-clay {
+  --tint-bg: #f6ebe3;
+  --tint-fg: #a8573a;
+}
+
+.tint-green {
+  --tint-bg: #e5f3ea;
+  --tint-fg: #3b7d57;
+}
+
+.unit-code {
+  margin: 0 0 6px;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+
+.unit-name {
+  margin: 0 0 8px;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.unit-topic {
+  margin: 0;
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+}
+
+.add-card {
+  justify-content: center;
+  gap: 12px;
+}
+
+.add-card:hover {
+  border-color: var(--border);
+}
+
+.add-label {
+  font-size: 0.8125rem;
+}
+
+.add-input {
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 0.8125rem;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.add-input::placeholder {
+  color: #a3a3b0;
+}
+
+.add-input:focus {
+  outline: none;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px var(--purple-light);
+}
+
+.add-input.is-invalid {
+  border-color: #c0392b;
+}
+
+.agenda-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+}
+
+.agenda-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agenda-item {
+  display: grid;
+  grid-template-columns: 56px 12px 1fr;
+  align-items: center;
+  column-gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--track);
+}
+
+.agenda-time {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.agenda-period {
+  font-size: 0.5625rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.agenda-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--purple);
+}
+
+.agenda-title {
+  margin: 0 0 4px;
+  font-size: 0.8125rem;
+}
+
+.agenda-meta {
+  margin: 0;
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+}
+
+.agenda-empty {
+  padding: 24px 20px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  text-align: center;
+  border-bottom: 1px solid var(--track);
+}
+
+.agenda-plan {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 14px;
+  font-size: 0.75rem;
+  color: var(--purple);
+  text-decoration: none;
+}
+
+.agenda-plan:hover {
+  background: var(--page-bg);
+}
