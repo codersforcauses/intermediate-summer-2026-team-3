@@ -40,14 +40,10 @@ export default function Home() {
       </p>
 
       <title>Login | Cram</title>
-      <p></p>
-      <p>This is the login page</p>
       <p>
         Temporarily will keep backend check up, will delete for implementation
       </p>
       <h1>Cram</h1>
-      <a href="/signup">New here? Create an account</a>
-      <p>YOUR NEXT GOOD STUDY SESSION STARTS HERE</p>
       <LoginCard />
     </main>
   );

@@ -6,11 +6,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const NAV_ITEMS = [
-  { label: "Units", href: "../app/home" },
-  { label: "Agenda", href: "../app/agenda" },
-  { label: "Sessions", href: "../app/sessions" },
-  { label: "Friends", href: "../app/friends" },
-  { label: "Settings", href: "../app/settings" },
+  { label: "Units", href: "/home" },
+  { label: "Agenda", href: "/agenda" },
+  { label: "Sessions", href: "/sessions" },
+  { label: "Friends", href: "/friends" },
+  { label: "Settings", href: "/settings" },
 ];
 
 type SiteHeaderProps = {
@@ -26,7 +26,7 @@ export function SiteHeader({
   return (
     <header className="grid grid-cols-[1fr_auto_1fr] items-center border-b border-line bg-header px-8 py-3">
       <Link
-        href="../app/home"
+        href="/home"
         className="inline-flex items-center gap-3 justify-self-start text-2xl font-medium text-ink no-underline"
       >
         <span className="grid size-10 place-items-center rounded-[10px] bg-brand" />

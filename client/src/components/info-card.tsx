@@ -61,10 +61,10 @@ export default function LoginCard() {
 
         <div className="flex justify-end">
           <a
-            href="#"
+            href="/signup"
             className="text-xs text-brand no-underline hover:underline"
           >
-            Forgot password?
+            Need to create account?
           </a>
         </div>
       </CardContent>
@@ -72,7 +72,7 @@ export default function LoginCard() {
       <CardFooter>
         {/* <button type="submit" className={buttonClass}>Log in →</button> */}
         <Link
-          href="../app/home"
+          href="/home"
           className="inline-flex w-full items-center justify-center gap-2 rounded-[14px] bg-brand px-4 py-3 text-sm font-medium text-white no-underline transition-colors hover:bg-brand-dark"
         >
           Temporaily_ToHomePage
