@@ -20,7 +20,7 @@ const config = {
     },
     extend: {
       fontFamily: {
-        sans: ["var(--font-sans)", ...fontFamily.sans],
+        sans: ["var(--font-sans)", "Inter", ...fontFamily.sans],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -56,6 +56,18 @@ const config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        brand: {
+          DEFAULT: "#6f5fc6", // purple
+          light: "#ece9fb", // purple-light
+          dark: "#5f4fb5", // purple dark
+        },
+        ink: {
+          DEFAULT: "#23232f", // text
+          muted: "#5b5b6b", // muted text
+        },
+        header: "#ffffff", // header background
+        footer: "#f4f4f4", // footer background
+        line: "#dcdce2", // border
       },
       borderRadius: {
         lg: "var(--radius)",
