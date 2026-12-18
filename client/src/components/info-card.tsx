@@ -1,5 +1,5 @@
-// Custom sign in card using imports from ui/card.tsx
-// Added tailwind css
+// Custom sign in card using shadcn imports from ui/card.tsx
+// For use in app/page.tsx
 
 import Link from "next/link";
 import * as React from "react";
@@ -20,7 +20,6 @@ const inputClass =
   "placeholder:text-ink-muted/70 focus:border-brand focus:outline-none " +
   "focus-visible:ring-2 focus-visible:ring-brand/30";
 
-// Used in app/page.tsx
 export default function LoginCard() {
   return (
     <Card className="mx-auto w-full max-w-md rounded-2xl border-line bg-header shadow-sm">
