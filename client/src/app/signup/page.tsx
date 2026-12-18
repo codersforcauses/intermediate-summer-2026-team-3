@@ -3,6 +3,8 @@
 
 import type { Metadata } from "next";
 
+import SignUpCard from "@/components/signup-card";
+
 export const metadata: Metadata = {
   title: "SignUp | Cram",
 };
@@ -11,8 +13,7 @@ export default function SignUpPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <main className="flex-1 px-8 py-6">
-        <p>This is the signup page</p>
-        <a href="/home">Temporarily: Go to home</a>
+        <SignUpCard />
       </main>
     </div>
   );

@@ -7,7 +7,7 @@
 import { Inter as FontSans } from "next/font/google";
 import { useState } from "react";
 
-import LoginCard from "@/components/info-card";
+import LoginCard from "@/components/login-card";
 import { usePings } from "@/hooks/pings";
 import { cn } from "@/lib/utils";
 
@@ -41,9 +41,9 @@ export default function Home() {
 
       <title>Login | Cram</title>
       <p>
-        Temporarily will keep backend check up, will delete for implementation
+        <br></br> Temporarily will keep backend check up, will delete for
+        implementation <br></br>
       </p>
-      <h1>Cram</h1>
       <LoginCard />
     </main>
   );
