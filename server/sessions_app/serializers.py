@@ -5,6 +5,8 @@ from django.contrib.auth import password_validation
 
 User = get_user_model()
 
+MAX_SESSION_SIZE = 6
+
 
 class UserSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True)
@@ -73,6 +75,7 @@ class UserUnitSerializer(serializers.ModelSerializer):
     class Meta:
         model = UserUnit
         fields = ["id", "user", "unit"]
+        read_only_fields = ["user"]
 
 
 class SessionSerializer(serializers.ModelSerializer):
@@ -80,8 +83,29 @@ class SessionSerializer(serializers.ModelSerializer):
         model = Session
         fields = ["id", "unit", "date", "time", "location"]
 
+    def validate_unit(self, unit):
+        user = self.context["request"].user
+        if not UserUnit.objects.filter(user=user, unit=unit).exists():
+            raise serializers.ValidationError(
+                "You can only make sessions for units you're in.")
+        return unit
+
 
 class SessionUserSerializer(serializers.ModelSerializer):
     class Meta:
         model = SessionUser
         fields = ["id", "session", "user"]
+        read_only_fields = ["user"]
+
+    def validate_session(self, session):
+        user = self.context["request"].user
+        if not UserUnit.objects.filter(user=user, unit=session.unit).exists():
+            raise serializers.ValidationError(
+                "You can only join sessions for units you're in.")
+        if SessionUser.objects.filter(session=session, user=user).exists():
+            raise serializers.ValidationError(
+                "You've already joined this session.")
+        if SessionUser.objects.filter(session=session).count() >= MAX_SESSION_SIZE:
+            raise serializers.ValidationError(
+                f"This session is full ({MAX_SESSION_SIZE} people max).")
+        return session

@@ -51,16 +51,49 @@ class UnitViewSet(
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
-class UserUnitViewSet(viewsets.ModelViewSet):
+class UserUnitViewSet(viewsets.ReadOnlyModelViewSet):
+    # joining and leaving units goes through /units/ and /units/:id/leave/
     queryset = UserUnit.objects.all()
     serializer_class = UserUnitSerializer
+
+    def get_queryset(self):
+        return UserUnit.objects.filter(user=self.request.user)
 
 
 class SessionViewSet(viewsets.ModelViewSet):
     queryset = Session.objects.all()
     serializer_class = SessionSerializer
 
+    def get_queryset(self):
+        # only sessions for units the user is in
+        return (
+            Session.objects.filter(unit__members=self.request.user)
+            .distinct()
+            .order_by("date", "time")
+        )
 
-class SessionUserViewSet(viewsets.ModelViewSet):
+    def perform_create(self, serializer):
+        session = serializer.save()
+        SessionUser.objects.create(session=session, user=self.request.user)
+
+    @action(detail=True, methods=["get"])
+    def attendees(self, request, pk=None):
+        session = self.get_object()
+        return Response(MemberSerializer(session.attendees.all(), many=True).data)
+
+
+class SessionUserViewSet(
+    mixins.CreateModelMixin,
+    mixins.ListModelMixin,
+    mixins.RetrieveModelMixin,
+    mixins.DestroyModelMixin,
+    viewsets.GenericViewSet,
+):
     queryset = SessionUser.objects.all()
     serializer_class = SessionUserSerializer
+
+    def get_queryset(self):
+        return SessionUser.objects.filter(user=self.request.user)
+
+    def perform_create(self, serializer):
+        serializer.save(user=self.request.user)

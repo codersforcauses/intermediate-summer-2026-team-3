@@ -28,6 +28,7 @@ class UnitAPITests(AuthenticatedTestCase):
 class SessionAPITests(AuthenticatedTestCase):
     def test_create_session_for_unit(self):
         unit = Unit.objects.create(unit_name="CITS3200")
+        UserUnit.objects.create(user=self.user, unit=unit)
         response = self.client.post(
             "/api/sessions/",
             {"unit": unit.id, "date": "2026-12-15",
