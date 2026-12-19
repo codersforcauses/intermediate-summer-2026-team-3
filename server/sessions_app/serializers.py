@@ -11,7 +11,8 @@ class UserSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ["id", "username", "first_name", "email", "password"]
+        fields = ["id", "username", "first_name",
+                  "last_name", "email", "password"]
 
     def create(self, validated_data):
         # hashes the password
@@ -23,9 +24,10 @@ class RegisterSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ["id", "first_name", "email", "password"]
+        fields = ["id", "first_name", "last_name", "email", "password"]
         extra_kwargs = {
-            "first_name": {"required": True},
+            "first_name": {"required": True, "allow_blank": False},
+            "last_name": {"required": True, "allow_blank": False},
             "email": {"required": True, "allow_blank": False},
         }
 
@@ -46,6 +48,7 @@ class RegisterSerializer(serializers.ModelSerializer):
             email=email,
             password=validated_data["password"],
             first_name=validated_data["first_name"],
+            last_name=validated_data["last_name"],
         )
 
 
@@ -58,6 +61,12 @@ class UnitSerializer(serializers.ModelSerializer):
     class Meta:
         model = Unit
         fields = ["id", "unit_name"]
+
+
+class MemberSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ["id", "first_name", "last_name"]
 
 
 class UserUnitSerializer(serializers.ModelSerializer):
