@@ -6,8 +6,9 @@ import {
 } from "@tanstack/react-query";
 
 import api from "@/lib/api";
-import { Unit } from "@/types/api";
+import { Member, Unit } from "@/types/api";
 
+// only returns units the logged in user is a member of
 export const useUnits = (
   args?: Omit<UseQueryOptions<Unit[]>, "queryKey" | "queryFn">,
 ) => {
@@ -29,31 +30,36 @@ export const useUnit = (
   });
 };
 
-export const useCreateUnit = () => {
+export const useUnitMembers = (
+  id: number,
+  args?: Omit<UseQueryOptions<Member[]>, "queryKey" | "queryFn">,
+) => {
+  return useQuery({
+    ...args,
+    queryKey: ["units", id, "members"],
+    queryFn: () =>
+      api.get<Member[]>(`/units/${id}/members/`).then((res) => res.data),
+  });
+};
+
+// joins the unit if one with the same name already exists, otherwise creates it
+export const useAddUnit = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (unit: Omit<Unit, "id">) =>
-      api.post<Unit>("/units/", unit).then((res) => res.data),
+    mutationFn: (unitName: string) =>
+      api
+        .post<Unit>("/units/", { unit_name: unitName })
+        .then((res) => res.data),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["units"] }),
   });
 };
 
-export const useUpdateUnit = () => {
+export const useLeaveUnit = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, ...changes }: Partial<Unit> & { id: number }) =>
-      api.patch<Unit>(`/units/${id}/`, changes).then((res) => res.data),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["units"] }),
-  });
-};
-
-export const useDeleteUnit = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (id: number) => api.delete(`/units/${id}/`),
+    mutationFn: (id: number) => api.post(`/units/${id}/leave/`),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["units"] }),
   });
 };

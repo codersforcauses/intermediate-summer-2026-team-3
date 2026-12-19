@@ -4,12 +4,20 @@ export interface User {
   id: number;
   username: string;
   first_name: string;
+  last_name: string;
   email: string;
 }
 
 export interface Unit {
   id: number;
   unit_name: string;
+}
+
+// returned by /units/:id/members/
+export interface Member {
+  id: number;
+  first_name: string;
+  last_name: string;
 }
 
 export interface UserUnit {
@@ -44,6 +52,7 @@ export interface LoginData {
 
 export interface RegisterData {
   first_name: string;
+  last_name: string;
   email: string;
   password: string;
 }
