@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.core.validators import RegexValidator
 
 
 class Unit(models.Model):
@@ -13,12 +14,14 @@ class Unit(models.Model):
 
 
 class UserUnit(models.Model):
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL,
+                             on_delete=models.CASCADE)
     unit = models.ForeignKey(Unit, on_delete=models.CASCADE)
 
     class Meta:
         constraints = [
-            models.UniqueConstraint(fields=["user", "unit"], name="unique_user_unit")
+            models.UniqueConstraint(
+                fields=["user", "unit"], name="unique_user_unit")
         ]
 
     def __str__(self):
@@ -26,7 +29,8 @@ class UserUnit(models.Model):
 
 
 class Session(models.Model):
-    unit = models.ForeignKey(Unit, on_delete=models.CASCADE, related_name="sessions")
+    unit = models.ForeignKey(
+        Unit, on_delete=models.CASCADE, related_name="sessions")
     date = models.DateField()
     time = models.TimeField()
     location = models.CharField(max_length=255, blank=True)
@@ -40,12 +44,31 @@ class Session(models.Model):
 
 class SessionUser(models.Model):
     session = models.ForeignKey(Session, on_delete=models.CASCADE)
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL,
+                             on_delete=models.CASCADE)
 
     class Meta:
         constraints = [
-            models.UniqueConstraint(fields=["session", "user"], name="unique_session_user")
+            models.UniqueConstraint(
+                fields=["session", "user"], name="unique_session_user")
         ]
 
     def __str__(self):
         return f"{self.user} attending {self.session}"
+
+
+class StudentProfile(models.Model):
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="student_profile",
+    )
+    student_number = models.CharField(
+        max_length=8,
+        unique=True,
+        validators=[RegexValidator(
+            r"^\d{8}$", "Student number must be 8 digits.")],
+    )
+
+    def __str__(self):
+        return f"{self.student_number} ({self.user})"
