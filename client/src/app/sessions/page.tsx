@@ -2,6 +2,7 @@
 
 import type { Metadata } from "next";
 
+import SessionCard from "@/components/session-card";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
@@ -15,7 +16,15 @@ export default function SessionsPage() {
       <SiteHeader />
 
       <main className="flex-1 px-8 py-6">
-        <p>This is the sessions page</p>
+        <div className="space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-wider text-brand">
+            YOUR STUDY SPACE
+          </p>
+          <h1 className="text-4xl font-bold tracking-tight text-ink md:text-5xl">
+            Plan a Study Session
+          </h1>
+        </div>
+        <SessionCard />
       </main>
 
       <SiteFooter />
